@@ -44,7 +44,7 @@ function transformation(from,to,embedded=false) {
   const angle=[-6,2,-4,0,1,7][to]
   const burst=motif('ray',path('M-5 -186L-20 -900L12 -900Z',bright))
   let back='',front='',curtain=''
-  const fill=path('M-2500 -2500H2500V2500H-2500Z','#030519')+path('M-1200 -570H1200V570H-1200Z',url('sky'))
+  const fill=path('M-1200 -570H1200V570H-1200Z',url('sky'))
   if(to===0){
     const puff=motif('puff',path('M-100 26Q-140 -27-65 -33Q-28 -119 29 -60Q109 -74 94 -19Q159 35 54 45H-59Z','#fff3cb',night,6))
     curtain=anim('clouds',[[0,scale(.05)],[29,scale(1.1)],[73,scale(1.1)],[100,scale(.05)]],rays(12,at(0,-309,puff))+rays(7,at(0,-226,puff)))
@@ -94,21 +94,12 @@ function transformation(from,to,embedded=false) {
     const helm=anim('helm',[[44,pos(0,-135,.68,angle*3)],[56,pos(0,7,1)],[64,pos(0,0)]],head)
     return suit+helm
   }
-  defs+='<linearGradient id="'+id+'edge" x2="0" y2="1"><stop offset=".75" stop-color="white"/><stop offset=".98" stop-color="black"/></linearGradient><mask id="'+id+'soft" maskUnits="userSpaceOnUse" x="-400" y="-300" width="800" height="600"><rect x="-400" y="-300" width="800" height="600" fill="'+url('edge')+'"/></mask>'
-  const fade=anim('wash',[[0,'',0],[25,'',.96],[37,'',1],[82,'',1],[100,'',0]],fill)
+  const fade=anim('wash',[[0,'',0],[25,'',.96],[37,'',1],[65,'',1],[100,'',0]],fill)
   const old=anim('before',[[0,pos(-120,56,.4,-16),0],[23,pos(0,13,1,angle),1],[37,pos(0,8,1.08),1],[48,pos(0,0,.8),1],[54,pos(0,0,.68),0]],portrait(from,'old'))
   const next=anim('after',[[0,scale(.6),0],[46,scale(.68),0],[51,scale(.86),1],[63,pos(0,10,1.16,-angle),1],[80,pos(0,16,1.03),1],[100,pos(35,-30,1.5),0]],portrait(to,'new'))
   const energy=anim('energy',[[0,scale(.06),0],[36,scale(.1),0],[50,scale(1),.96],[65,scale(1.4),0],[100,scale(1.4),0]],circle(275,url('glow'))+move('scale(6 1.4)',sun))
   const shock=anim('shock',[[0,scale(.03),0],[43,scale(.1),.1],[57,scale(.95),.95],[90,scale(3.6),0]],orbit(170,6,white,'500 7')+orbit(184,3,bright,'42 7'))
-  // Two planes of radial debris travel beyond the viewport on tall phones too.
-  if(!embedded){
-    const shard=motif('dust',path('M-2 -5L0 -89L3 -6Z',bright)+circle(2.4,white))
-    for(let layer=0;layer<2;layer++){
-      const streaks=many(52,i=>move('rotate('+(i*137.508+layer*31)+')',at(0,-135-(i*53)%490,move('scale('+(0.28+i%7*.13)+')',shard))))
-      back+=anim('warp'+layer,[[0,scale(3),0],[25,scale(1.12),.84],[47,scale(.28),.12],[54,scale(.45),1],[86,scale(3+layer),.6],[100,scale(5),0]],streaks)
-    }
-  }
-  const opening=anim('stage',[[0,'',0],[10,'',1],[85,'',1],[100,'',0]],fade+curtain+back+group(old+next,'mask="'+url('soft')+'"')+front+energy+shock)
+  const opening=anim('stage',[[0,'',0],[10,'',1],[85,'',1],[100,'',0]],fade+curtain+back+old+next+front+energy+shock)
   const cover=embedded?'transform="translate(640 220) scale(.85)"':''
   return '<defs>'+defs+'<style>'+css+'.'+id+'stage{opacity:0}@media(prefers-reduced-motion:reduce){.'+id+'stage{display:none}}</style></defs>'+group(opening,cover)
 }
