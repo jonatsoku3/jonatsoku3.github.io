@@ -30,8 +30,8 @@ const trans=[...document.querySelectorAll('[data-th]')]
 trans.forEach(el=>el.dataset.en=el.textContent)
 function lang(code){
 document.documentElement.lang=code
-updateLabels()
 trans.forEach(el=>el.textContent=el.dataset[code])
+updateLabels()
 $('#language').textContent=code==='en'?'TH':'EN'
 $('#language').ariaLabel=code==='en'?'Switch to Thai':'Switch to English'
 }
@@ -42,7 +42,7 @@ const styles=[...picker.options].map(o=>o.value)
 const thumbs=styles.map((key,i)=>{
  const btn=document.createElement('button')
  btn.innerHTML='<img alt="" src="assets/melon-'+key+'.webp">'
- btn.onclick=()=>{ showTheme(key); pause(true) }
+ btn.onclick=()=>{ choose(key) }
  $('#scenes').append(btn)
  return btn
 })
@@ -52,30 +52,46 @@ for(let i=0;i<36;i++){
  speck.style.cssText='left:'+(i*89%100)+'%;top:'+(i*37%100)+'%;animation-duration:'+(3+i%6)+'s;animation-delay:-'+(i*3.37%9)+'s'
  effects.append(speck)
 }
-let rotation
+let rotation, automatic=true
 function updateLabels(){
   const th=document.documentElement.lang==='th'
   thumbs.forEach((btn,i)=>{btn.title=picker.options[i].textContent;btn.ariaLabel=btn.title})
   const still=document.body.classList.contains('still')
   picker.ariaLabel=th?'เลือกธีม':'Choose theme'
-  $('#motion').ariaLabel=th?(still?'เล่นธีมอัตโนมัติ':'หยุดเปลี่ยนธีม'):(still?'Play animation':'Pause animation')
+  $('#motion').ariaLabel=th?(still?'เล่นแอนิเมชัน':'หยุดแอนิเมชัน'):(still?'Play animation':'Pause animation')
   $('#motion').title=$('#motion').ariaLabel
+  $('#auto').ariaPressed=String(automatic)
+  $('#auto').title=th?'วนธีมอัตโนมัติ':'Rotate themes automatically'
+  $('#auto').textContent=th?'ออโต้':'Auto'
+  document.body.classList.toggle('manual',!automatic)
 }
 function showTheme(name){
   document.body.dataset.theme=name
   picker.value=name
   thumbs.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(styles[i]===name)))
-  $('.visual img').src='assets/melon-'+name+'.webp'
+  const art=$('.visual img')
+  art.src='assets/melon-'+name+'.webp'
+  const actor=$('.visual .dial')
+  actor.innerHTML='<svg viewBox="0 0 508 508" width="508" height="508" aria-hidden="true">'+melonRig(name,art.getAttribute('src'))+'</svg>'
 }
 function pause(state){
   clearInterval(rotation)
   document.body.classList.toggle('still',state)
   updateLabels()
-  if(!state)rotation=setInterval(()=>showTheme(styles[(picker.selectedIndex+1)%styles.length]),12000)
+  if(!state && automatic)rotation=setInterval(()=>showTheme(styles[(picker.selectedIndex+1)%styles.length]),12000)
+}
+function choose(name){
+  automatic=false
+  showTheme(name)
+  pause(document.body.classList.contains('still'))
+}
+$('#auto').onclick=()=>{
+  automatic=!automatic
+  pause(false)
 }
 showTheme(motionPref.matches?'cyber':'toon')
 pause(motionPref.matches)
-picker.onchange=()=>{showTheme(picker.value);pause(true)}
+picker.onchange=()=>choose(picker.value)
 $('#motion').onclick=()=>pause(!document.body.classList.contains('still'))
 motionPref.onchange=()=>pause(motionPref.matches)
 for(const name of styles){const art=new Image();art.src='assets/melon-'+name+'.webp'}

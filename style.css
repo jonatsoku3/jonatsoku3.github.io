@@ -295,3 +295,24 @@ body[data-theme=heroes] .kicker{background:#e42037;width:max-content;transform:s
  body[data-theme] .hero .stage .copy .kicker{letter-spacing:.03em}
 }
 @media(prefers-reduced-motion:reduce){.effects i{animation:none;display:none}}
+
+/* The SVG and static fallback use the same cover crop. */
+body[data-theme] .stage .visual .dial{
+ display:block;position:absolute;inset:0;animation:none;transform:none;
+ width:100%;height:100%;border:0;border-radius:0;aspect-ratio:auto;container-type:size
+}
+body[data-theme] .visual .dial:before,body[data-theme] .visual .dial:after{display:none}
+.visual .dial svg{position:absolute;display:block;width:max(100cqw,100cqh);height:max(100cqw,100cqh);left:50%;top:17%;transform:translate(-50%,-17%);overflow:hidden}
+body[data-theme=retro] .visual .dial svg{top:40%;transform:translate(-50%,-40%)}
+body.still .visual .dial *{animation-play-state:paused!important}
+body.still .effects i{animation-play-state:paused!important}
+body.manual #scenes button[aria-pressed=true]:after{display:none}
+#auto{font:13px Mono,Thai;border:1px solid #8184ab;color:#fff;background:#090c29b0;border-radius:18px;height:36px;padding:0 12px}
+#auto[aria-pressed=true]{color:#060812;background:var(--ice);border-color:transparent}
+@media(max-width:1050px){body[data-theme] .identity{display:none}body[data-theme] .stage .status{display:flex;justify-content:center}}
+@media(max-width:780px){
+ body[data-theme] .visual .dial svg{top:22%;transform:translate(-50%,-22%)}
+ body[data-theme] .stage .status .cycle{gap:5px}
+ #scenes button{width:clamp(28px,10vw,54px)}
+ #auto{font-size:11px;padding-inline:6px;height:32px}
+}
