@@ -77,3 +77,146 @@ h1{font-size:17vw;margin:10px 0 14px}.copy p{width:auto;font-size:16px}.kicker{f
 #stories .stack span:before{content:'▣ ';color:var(--t)}
 @media(max-width:780px){.stories{margin-top:36px}.stories h2{font-size:clamp(21px,5vw,28px)}.stories small{font-size:12px}}
 @media(max-width:670px){#stories{grid-template-columns:1fr;gap:16px}}
+
+/* Theme controls and illustrated scenes */
+.cycle{display:flex;align-items:center;gap:10px}
+#theme{cursor:pointer;color:var(--ice);background:#080c21;border:1px solid #667093;border-radius:20px;padding:5px 12px;height:36px;font:14px Mono,Thai}
+#theme:focus-visible{outline:2px solid var(--ice)}
+body[data-theme=toon]{--ice:#ffdf62;--pink:#ff82c8;--wash:#6131a1;--bg:#100f27}
+body[data-theme=retro]{--ice:#61ffd9;--pink:#ff75cb;--wash:#982679;--bg:#130c2d}
+body[data-theme=divine]{--ice:#ffe9a0;--pink:#9ceaff;--wash:#266699;--bg:#09132b}
+body[data-theme=thai]{--ice:#ffdb83;--pink:#ff9292;--wash:#952336;--bg:#170915}
+body[data-theme=heroes]{--ice:#ffcd59;--pink:#69dfff;--wash:#8e2636;--bg:#0b0d22}
+body[data-theme]:not([data-theme=cyber]) .hero{background:radial-gradient(ellipse at 75% 50%,var(--wash),var(--bg) 65%)}
+body[data-theme]:not([data-theme=cyber]) .sky{background:linear-gradient(90deg,var(--bg),transparent),radial-gradient(var(--ice) .8px,transparent 1px) 0 0/18px 18px;opacity:.22}
+body[data-theme]:not([data-theme=cyber]) .visual{mask-image:radial-gradient(ellipse closest-side,#000 78%,transparent 100%);width:57%;right:-5%}
+body[data-theme]:not([data-theme=cyber]) .visual img{filter:none}
+body[data-theme]:not([data-theme=cyber]) .dial{display:none}
+body[data-theme] .kicker{color:var(--pink)}
+body[data-theme=toon] .card{border-radius:26px;border-width:2px;box-shadow:4px 5px 0 #3e3075}
+body[data-theme=retro] .card{border-radius:0;box-shadow:4px 4px 0 var(--wash)}
+body[data-theme=retro] h1{ text-shadow:4px 4px #ff41af,8px 8px #4b258f}
+body[data-theme=thai] .card,body[data-theme=divine] .card{border-color:color-mix(in srgb,var(--ice) 43%,var(--bg));border-radius:20px 3px}
+body[data-theme=heroes] .card{border-left:4px solid var(--t)}
+body[data-theme] .card{background-color:var(--bg)}
+body[data-theme] .card:hover{border-color:var(--t)}
+body[data-theme]:not([data-theme=cyber]) .card{background-image:radial-gradient(ellipse at 95% 0%,color-mix(in srgb,var(--wash) 80%,transparent),transparent 72%)}
+body, .hero, h1 span{transition:background-color .5s,color .5s}
+@media(max-width:780px){
+body[data-theme]:not([data-theme=cyber]) .visual{width:min(103vw,550px);right:auto}
+body[data-theme]:not([data-theme=cyber]) .hero{background:radial-gradient(ellipse 80% 46% at 50% 22%,var(--wash),var(--bg))}
+.status>span{font-size:0}.status>span:after{content:"JONATSOKU3";font:12px Mono}.cycle{gap:6px}#theme{padding:4px 6px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){body,.hero,h1 span{transition:none}}
+@font-face{font-family:fredoka;src:url(assets/fredoka.woff2);font-display:swap}
+@font-face{font-family:silkscreen;src:url(assets/silkscreen.woff2);font-display:swap}
+@font-face{font-family:cinzel;src:url(assets/cinzel.woff2);font-display:swap}
+@font-face{font-family:charm;src:url(assets/charm.woff2);font-display:swap}
+@font-face{font-family:bangers;src:url(assets/bangers.woff2);font-display:swap}
+@font-face{font-family:chakra-petch;src:url(assets/chakra-petch.woff2);font-display:swap}
+@font-face{font-family:charm-th;src:url(assets/charm-th.woff2);font-display:swap}
+@font-face{font-family:mali-th;src:url(assets/mali-th.woff2);font-display:swap}
+@font-face{font-family:kanit-th;src:url(assets/kanit-th.woff2);font-display:swap}
+@font-face{font-family:chakra-petch-th;src:url(assets/chakra-petch-th.woff2);font-display:swap}
+
+/* Full skins */
+body{--head:Display;--heading:Text;--thai:Thai;--paper:#0e1425;--edge:var(--line);--copy:#c6cde0;--ink:#f4f8ff;--action:#040c18;--accent:var(--ice);color:var(--ink)}
+body[data-theme] header{background:var(--bg);border-color:var(--edge)}
+body[data-theme] nav a:not(.active),body[data-theme] footer,body[data-theme] .status,body[data-theme] small,body[data-theme] p,body[data-theme] #stories .stack span{color:var(--copy)}
+body[data-theme] nav a:hover{color:var(--accent)}
+body[data-theme] h2,body[data-theme] h3,body[data-theme] .brand,body[data-theme] nav,body[data-theme] .actions,body[data-theme] .tools,body[data-theme] .kicker,body[data-theme] .meta{font-family:var(--heading),var(--thai),sans-serif}
+body[data-theme=cyber] .brand{font-family:Logo}
+body[data-theme] h1{font-family:var(--head);font-size:var(--size,clamp(85px,9.25vw,143px));width:max-content;max-width:100%;color:var(--ink)}
+body[data-theme] h1 span,body[data-theme] h2:before,body[data-theme] nav .active,body[data-theme] b{color:var(--accent)}
+body[data-theme] .primary{color:var(--action)}
+body[data-theme] .secondary,body[data-theme] .github,body[data-theme] #motion,body[data-theme] #theme{background:var(--paper);color:var(--ink);border-color:var(--edge)}
+body[data-theme] .github:hover,body[data-theme] .secondary:hover{border-color:var(--accent);color:var(--accent)}
+body[data-theme] .stack,body[data-theme] footer{border-color:var(--edge)}
+body[data-theme] .sectionhead div{background:var(--edge)}
+body[data-theme] .card{min-width:0;overflow-wrap:anywhere}
+body[data-theme] .card img{width:min(155px,42%);top:20px}
+body[data-theme] .card h3{font-size:clamp(22px,2vw,30px)}
+body[data-theme] .card:target{outline:2px solid var(--accent);outline-offset:3px}
+body[data-theme] .primary:hover{color:#100c20;background:#fff}
+body[data-theme] .card:hover{color:var(--ink)}
+body[data-theme] .meta{font-size:14px;letter-spacing:.03em;max-width:64%}
+body[data-theme] .status{gap:4px}
+body[data-theme] .copy{min-width:0}
+body[data-theme] .actions{flex-wrap:wrap}
+body[data-theme] .kicker{max-width:100%}
+body[data-theme] .visual{pointer-events:none}
+body[data-theme] .tech{word-spacing:5px}
+body[data-theme] .card p{flex-grow:1}
+body[data-theme] .stack{overflow-wrap:anywhere}
+body[data-theme] :is(.card,.secondary,.github,.primary){transition:transform .25s,box-shadow .25s}
+body[data-theme=toon]{--head:fredoka;--heading:fredoka;--thai:mali-th;--bg:#fff0c3;--paper:#fffaf0;--ink:#2a1740;--edge:#2a1740;--accent:#a72665;--ice:#ffca35;--copy:#432856;--pink:#a72665;--size:min(6.8vw,105px)}
+body[data-theme=toon] .hero{background:radial-gradient(#ffd777 1.8px,transparent 2px) 0 0/18px 18px,#fff1af;border-bottom:4px solid var(--ink)}
+body[data-theme=toon] .sky,body[data-theme=toon] .hero:after{display:none}
+body[data-theme=toon] .visual{mask-image:ellipse(48% 48% at 50% 50%)}
+body[data-theme=toon] .visual{clip-path:ellipse(47% 47% at center);mask-image:none}
+body[data-theme=toon] .card{background:#fffaf0;border:3px solid var(--ink);box-shadow:5px 6px 0 var(--ink)}
+body[data-theme=toon] .card img{background:#332158;border-radius:50%;width:31%;right:15px;top:12px;padding:4px}
+body[data-theme=toon] :is(.meta,.stack){color:#702356}
+body[data-theme=toon] h1,body[data-theme=toon] h1 span{paint-order:stroke fill;-webkit-text-stroke:6px white;text-shadow:4px 6px 0 #f49278}
+body[data-theme=toon] :is(.primary,.secondary,.github,#theme,#motion){border:3px solid var(--ink);border-radius:26px;clip-path:none;box-shadow:3px 3px 0 var(--ink)}
+body[data-theme=toon] #theme{padding-block:0}
+body[data-theme=toon] header{border-bottom:3px solid var(--ink)}
+body[data-theme=retro]{--head:silkscreen;--heading:chakra-petch;--thai:chakra-petch-th;--size:min(5.35vw,83px);--edge:#bb73fc;--paper:#26164c}
+body[data-theme=retro] :is(.github,.primary,.secondary,#theme,#motion){border-radius:0;clip-path:none;box-shadow:3px 3px 0 #ff66b0;border:2px solid var(--edge)}
+body[data-theme=retro] .card{border:2px solid var(--edge);border-top:12px solid var(--edge);background:linear-gradient(#54208a40,transparent),repeating-linear-gradient(0deg,#230e44 0 2px,#140e25 2px 5px)}
+body[data-theme=retro] .meta{font:13px silkscreen;letter-spacing:0}
+body[data-theme=retro] .sky{background:repeating-linear-gradient(0deg,transparent 0 3px,#fddcff3d 3px 4px)}
+body[data-theme=divine]{--head:cinzel;--heading:cinzel;--thai:kanit-th;--size:min(6.2vw,96px);--edge:#b69b58;--paper:#122147}
+body[data-theme=thai]{--head:charm;--heading:charm;--thai:charm-th;--size:min(6.5vw,99px);--edge:#cba34a;--bg:#270c1d;--paper:#4a1028}
+body:is([data-theme=thai],[data-theme=divine]) :is(.primary,.secondary,.github,.card){border:3px double var(--edge);border-radius:1px;clip-path:none}
+body:is([data-theme=thai],[data-theme=divine]) .card:before{content:"✦";position:absolute;bottom:3px;right:7px;color:var(--ice)}
+body:is([data-theme=thai],[data-theme=divine]) :is(h1,h1 span){text-shadow:0 2px #9b631f,0 0 26px #ffe59755}
+body:is([data-theme=thai],[data-theme=divine]) h2:before{content:"✦"}
+body:is([data-theme=thai],[data-theme=divine]) :is(.meta,.stack){color:var(--ice)}
+body[data-theme=thai] :is(.sky,.card){background-image:linear-gradient(55deg,transparent 48%,#ffc5651a 49% 51%,transparent 52%),linear-gradient(-55deg,transparent 48%,#ffc5651a 49% 51%,transparent 52%);background-size:35px 50px;background-color:var(--paper)}
+body[data-theme=thai] :is(.brand,nav,.actions,.github){font-size:19px}
+body[data-theme=divine] .card{border-radius:40px 40px 3px 3px;background:linear-gradient(115deg,#162953,#081325 74%);border-top:5px double var(--edge)}
+body[data-theme=divine] nav{font-size:14px}
+body[data-theme=heroes]{--head:bangers;--heading:bangers;--thai:kanit-th;--size:min(9.7vw,150px);--edge:#be4655;--paper:#281329}
+body[data-theme=heroes] :is(.brand,.actions,nav,.meta,.github,.kicker){letter-spacing:.075em;font-size:20px}
+body[data-theme=heroes] :is(.card,.primary,.secondary,.github){border-radius:0;clip-path:polygon(15px 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%,0 15px)}
+body[data-theme=heroes] .card{background:radial-gradient(#ffffff15 1px,transparent 2px) 0 0/9px 9px,linear-gradient(115deg,#1c1021 62%,#731b2c)}
+body[data-theme=heroes] :is(h1,h1 span){text-shadow:4px 4px 0 #e9374e,7px 6px 0 #050a2c;letter-spacing:.015em}
+body[data-theme=heroes] .secondary{background:#9e2030}
+body:not([data-theme=cyber]) .brand img{display:none}
+body:not([data-theme=cyber]) nav .active:after{background:var(--accent);box-shadow:none}
+@media(max-width:1060px){body[data-theme] nav{gap:15px;font-size:14px}body[data-theme] .brand{font-size:16px}body[data-theme] .actions a{font-size:15px;padding:0 14px;gap:10px}}
+@media(max-width:780px){
+body[data-theme] h1{font-size:16vw}
+body[data-theme=toon] h1{font-size:12.9vw}
+body[data-theme=retro] h1{font-size:10vw}
+body[data-theme=divine] h1{font-size:11.7vw}
+body[data-theme=thai] h1{font-size:12.4vw}
+body[data-theme=heroes] h1{font-size:18vw}
+body[data-theme] .brand{font-size:14px}
+body[data-theme] .github{font-size:14px}
+body[data-theme] .sectionhead{gap:6px}
+body[data-theme] h2{font-size:clamp(19px,5.6vw,30px)}
+body[data-theme] small{font-size:11px}
+body[data-theme] .actions a{font-size:14px;padding:0 10px;gap:8px}
+body[data-theme] .kicker{font-size:12px}
+body[data-theme] .status{letter-spacing:0}
+body[data-theme] .block{overflow-wrap:anywhere}
+body[data-theme] .card{padding:20px}
+body[data-theme] .card img{width:125px;top:8px}
+body[data-theme=toon] .card img{width:96px}
+body[data-theme] #grid,body[data-theme] #stories{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:430px){body[data-theme] .meta{font-size:12px}body[data-theme] .card img{width:108px}body[data-theme] .actions a{padding:0 8px}body[data-theme] .status>span:after{font-size:10px}}
+body[data-theme=toon] .hero{background:radial-gradient(#ffd777 1.8px,transparent 2px) 0 0/18px 18px,#fff1af}
+body[data-theme=toon] h1,body[data-theme=toon] h1 span{-webkit-text-stroke-width:.06em}
+body[data-theme=toon] .brand span{color:var(--accent)}
+body[data-theme=retro] h1{letter-spacing:0;font-size:min(5.05vw,77px)}
+body[data-theme=thai] .kicker{letter-spacing:.02em}
+body[data-theme] .visual img{aspect-ratio:860/660}
+body,body[data-theme] .hero,body[data-theme] h1 span,body[data-theme] header a,body[data-theme] button{transition:none}
+@media(max-width:780px){
+ body[data-theme=retro] h1{font-size:9.5vw}
+ body[data-theme=thai] .kicker{font-size:15px}
+ body[data-theme=thai] .brand,body[data-theme=thai] .github{font-size:17px}
+}

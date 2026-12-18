@@ -30,18 +30,40 @@ const trans=[...document.querySelectorAll('[data-th]')]
 trans.forEach(el=>el.dataset.en=el.textContent)
 function lang(code){
 document.documentElement.lang=code
+updateLabels()
 trans.forEach(el=>el.textContent=el.dataset[code])
 $('#language').textContent=code==='en'?'TH':'EN'
 $('#language').ariaLabel=code==='en'?'Switch to Thai':'Switch to English'
 }
 $('#language').onclick=()=>lang(document.documentElement.lang==='en'?'th':'en')
-function pause(state){
-document.body.classList.toggle('still',state)
-$('#motion').ariaLabel=state?'Play animation':'Pause animation'
-$('#motion').title=$('#motion').ariaLabel
+const motionPref=matchMedia('(prefers-reduced-motion: reduce)')
+const picker=$('#theme')
+const styles=[...picker.options].map(o=>o.value)
+let rotation
+function updateLabels(){
+  const th=document.documentElement.lang==='th'
+  const still=document.body.classList.contains('still')
+  picker.ariaLabel=th?'เลือกธีม':'Choose theme'
+  $('#motion').ariaLabel=th?(still?'เล่นธีมอัตโนมัติ':'หยุดเปลี่ยนธีม'):(still?'Play animation':'Pause animation')
+  $('#motion').title=$('#motion').ariaLabel
 }
-pause(matchMedia('(prefers-reduced-motion: reduce)').matches)
+function showTheme(name){
+  document.body.dataset.theme=name
+  picker.value=name
+  $('.visual img').src=name==='cyber'?'assets/eye.webp':'assets/'+name+'.svg'
+}
+function pause(state){
+  clearInterval(rotation)
+  document.body.classList.toggle('still',state)
+  updateLabels()
+  if(!state)rotation=setInterval(()=>showTheme(styles[(picker.selectedIndex+1)%styles.length]),12000)
+}
+showTheme(motionPref.matches?'cyber':'toon')
+pause(motionPref.matches)
+picker.onchange=()=>{showTheme(picker.value);pause(true)}
 $('#motion').onclick=()=>pause(!document.body.classList.contains('still'))
+motionPref.onchange=()=>pause(motionPref.matches)
+for(const name of styles)if(name!=='cyber'){const art=new Image();art.src='assets/'+name+'.svg'}
 function active(){
 const section=window.innerHeight+scrollY>=document.documentElement.scrollHeight-4?'#about':$('#work').getBoundingClientRect().top<innerHeight*.4?'#work':'#top'
 document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('active',x.hash===section))}
