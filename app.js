@@ -39,9 +39,23 @@ $('#language').onclick=()=>lang(document.documentElement.lang==='en'?'th':'en')
 const motionPref=matchMedia('(prefers-reduced-motion: reduce)')
 const picker=$('#theme')
 const styles=[...picker.options].map(o=>o.value)
+const thumbs=styles.map((key,i)=>{
+ const btn=document.createElement('button')
+ btn.innerHTML='<img alt="" src="assets/melon-'+key+'.webp">'
+ btn.onclick=()=>{ showTheme(key); pause(true) }
+ $('#scenes').append(btn)
+ return btn
+})
+const effects=$('.effects')
+for(let i=0;i<36;i++){
+ const speck=document.createElement('i')
+ speck.style.cssText='left:'+(i*89%100)+'%;top:'+(i*37%100)+'%;animation-duration:'+(3+i%6)+'s;animation-delay:-'+(i*3.37%9)+'s'
+ effects.append(speck)
+}
 let rotation
 function updateLabels(){
   const th=document.documentElement.lang==='th'
+  thumbs.forEach((btn,i)=>{btn.title=picker.options[i].textContent;btn.ariaLabel=btn.title})
   const still=document.body.classList.contains('still')
   picker.ariaLabel=th?'เลือกธีม':'Choose theme'
   $('#motion').ariaLabel=th?(still?'เล่นธีมอัตโนมัติ':'หยุดเปลี่ยนธีม'):(still?'Play animation':'Pause animation')
@@ -50,7 +64,8 @@ function updateLabels(){
 function showTheme(name){
   document.body.dataset.theme=name
   picker.value=name
-  $('.visual img').src=name==='cyber'?'assets/eye.webp':'assets/'+name+'.svg'
+  thumbs.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(styles[i]===name)))
+  $('.visual img').src='assets/melon-'+name+'.webp'
 }
 function pause(state){
   clearInterval(rotation)
@@ -63,7 +78,7 @@ pause(motionPref.matches)
 picker.onchange=()=>{showTheme(picker.value);pause(true)}
 $('#motion').onclick=()=>pause(!document.body.classList.contains('still'))
 motionPref.onchange=()=>pause(motionPref.matches)
-for(const name of styles)if(name!=='cyber'){const art=new Image();art.src='assets/'+name+'.svg'}
+for(const name of styles){const art=new Image();art.src='assets/melon-'+name+'.webp'}
 function active(){
 const section=window.innerHeight+scrollY>=document.documentElement.scrollHeight-4?'#about':$('#work').getBoundingClientRect().top<innerHeight*.4?'#work':'#top'
 document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('active',x.hash===section))}

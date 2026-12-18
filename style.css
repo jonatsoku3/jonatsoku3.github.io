@@ -220,3 +220,78 @@ body,body[data-theme] .hero,body[data-theme] h1 span,body[data-theme] header a,b
  body[data-theme=thai] .kicker{font-size:15px}
  body[data-theme=thai] .brand,body[data-theme=thai] .github{font-size:17px}
 }
+
+/* Illustrated theme gallery */
+body[data-theme] .stage{position:relative;width:100%;max-width:1920px;padding:60px 6vw 138px;min-height:clamp(650px,51vw,910px);isolation:isolate}
+body[data-theme] .stage .visual{position:absolute;inset:0 0 0 auto;width:54%;height:100%;transform:none;z-index:-1;clip-path:none;mask-image:none;overflow:hidden}
+body[data-theme] .stage .visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 17%;filter:none;aspect-ratio:auto}
+body[data-theme] .dial{display:none}
+body[data-theme] .stage .copy{width:51%;z-index:2}
+body[data-theme] .hero .sky{inset:0;height:100%}
+body[data-theme] .stage .status{inset:auto 0 0;width:100%;height:96px;display:grid;grid-template-columns:1fr auto 1fr;gap:15px;padding:0 6vw;background:linear-gradient(transparent,#040717e8 36%);color:white;letter-spacing:.05em}
+body[data-theme] .identity{color:white;font:12px Mono}
+.identity b{margin:0 5px}
+body[data-theme] .cycle{justify-self:end}
+body[data-theme] .status .identity:after{content:none}
+#scenes{display:flex;gap:10px;align-items:center}
+#scenes button{width:70px;height:55px;padding:0;overflow:hidden;position:relative;opacity:.68;border:2px solid #ffffff66;border-radius:8px;background:#15142b;transition:opacity .25s,transform .25s}
+#scenes img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+#scenes button:hover,#scenes button[aria-pressed=true]{transform:translateY(-5px);opacity:1;border-color:var(--ice);box-shadow:0 0 14px #ffffff44}
+body:not(.still) #scenes button[aria-pressed=true]:after{content:"";position:absolute;bottom:0;left:0;height:4px;width:100%;background:var(--ice);transform-origin:left;animation:elapsed 12s linear;}
+@keyframes elapsed{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.effects{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;mask-image:linear-gradient(90deg,transparent 40%,black 62%)}
+.effects i{position:absolute;width:4px;height:4px;background:var(--ice);border-radius:50%;box-shadow:0 0 9px var(--ice);animation:sparkle linear infinite}
+@keyframes sparkle{0%{opacity:0;transform:translate(0,70px)}30%,65%{opacity:.82}100%{opacity:0;transform:translate(30px,-115px)}}
+body.still .effects i{animation-play-state:paused;opacity:0}
+body[data-theme=toon] .stage .visual{clip-path:ellipse(95% 102% at 100% 43%);width:53%}
+body[data-theme=toon] .hero{background:radial-gradient(#ffb64285 1.4px,transparent 2px) 0 0/15px 15px,linear-gradient(120deg,#fff9db,#ffe183)}
+body[data-theme=toon] .kicker{background:#ffb6ce;color:#351634;border:3px solid currentColor;padding:8px 15px;border-radius:25px;width:max-content;transform:rotate(-3deg);margin-bottom:32px}
+body[data-theme=toon] .kicker i{display:none}
+body[data-theme=toon] .stage h1{transform:rotate(-3deg);transform-origin:left center}
+body[data-theme=toon] .effects i{height:12px;width:8px;background:#ffde23;box-shadow:none;border-radius:1px}
+body[data-theme=toon] .effects i:nth-child(even){background:#ff567e}
+body[data-theme=cyber] .stage .visual{width:60%;mask-image:linear-gradient(90deg,transparent,#111 36%)}
+body[data-theme=cyber] .hero{background:#060a20}
+body[data-theme=cyber] .hero .sky{opacity:.65;background:linear-gradient(90deg,#040718cf,#02051382),url(assets/sky2.webp) 77% bottom/cover}
+body[data-theme=cyber] .effects i{height:52px;width:1px;animation:rainfall 1.25s linear infinite;animation-duration:1.25s!important;background:linear-gradient(transparent,#a2ffff88);box-shadow:none}
+@keyframes rainfall{from{transform:translate(80px,-500px) rotate(15deg)}to{transform:translate(-80px,500px) rotate(15deg)}}
+body[data-theme=retro] .stage .visual{inset:7% auto auto 4%;width:43%;height:76%;border:5px solid var(--ice);box-shadow:10px 10px var(--pink),-6px -6px #ffc657;background:#301458}
+body[data-theme=retro] .stage .visual img{object-position:50% 40%}
+body[data-theme=retro] .stage .copy,body[data-theme=thai] .stage .copy{margin-left:auto;width:48%}
+body[data-theme=retro] .effects,body[data-theme=thai] .effects{mask-image:linear-gradient(90deg,black 32%,transparent 55%)}
+body[data-theme=retro] .effects i{border-radius:0;width:6px;height:6px;box-shadow:6px 6px 0 #ee286a}
+body[data-theme=retro] .hero .sky{opacity:.65;top:62%;background:linear-gradient(#ed45a755 2px,transparent 2px),linear-gradient(90deg,#40daff66 2px,transparent 2px);background-size:60px 48px;transform:perspective(200px) rotateX(59deg);transform-origin:50% 0}
+body[data-theme=retro] .stage h1{font-size:min(4.55vw,83px)}
+body[data-theme=divine] .stage .visual{width:45%;right:5%;top:4%;height:96%;border:6px double #ffedb6;border-radius:50% 50% 0 0;box-shadow:0 0 55px #ffe5ae66}
+body[data-theme=divine] .hero{background:repeating-conic-gradient(from 225deg at 72% 33%,#fff0c407 0deg 7deg,transparent 7deg 15deg),radial-gradient(circle at 70% 30%,#6889ac,#111e3e 63%)}
+body[data-theme=divine] .stage .copy{display:flex;flex-direction:column;align-items:center;text-align:center;width:48%}
+body[data-theme=divine] .kicker i,body[data-theme=thai] .kicker i{display:none}
+body[data-theme=divine] .kicker:before,body[data-theme=divine] .kicker:after,body[data-theme=thai] .kicker:before,body[data-theme=thai] .kicker:after{content:'✦';color:var(--ice)}
+body[data-theme=thai] .stage .visual{inset:0 auto 0 0;width:50%;mask-image:linear-gradient(90deg,black 77%,transparent)}
+body[data-theme=thai] .hero{background:radial-gradient(ellipse at 40% 50%,#911635,#200516 77%)}
+body[data-theme=thai] .stage .copy{border-block:3px double var(--edge);padding:32px 0}
+body[data-theme=heroes] .stage .visual{clip-path:polygon(28% 0,100% 0,100% 100%,0 100%);width:60%}
+body[data-theme=heroes] .hero{background:repeating-conic-gradient(from 41deg at 77% 43%,#cd103822 0 4deg,transparent 4deg 9deg),linear-gradient(110deg,#100d20 22%,#951633 74%)}
+body[data-theme=heroes] .stage h1{transform:skew(-6deg) rotate(-5deg);transform-origin:left center;margin:42px 0 18px}
+body[data-theme=heroes] .kicker{background:#e42037;width:max-content;transform:skew(-12deg);padding:6px 18px;color:white}
+@media(max-width:1150px){body[data-theme] .stage .status{padding-inline:4%}#scenes button{width:56px;height:47px}body[data-theme] .identity{font-size:10px;max-width:170px;line-height:1.6}}
+@media(max-width:960px){body[data-theme] .stage .status{display:flex;justify-content:center}body[data-theme] .identity{display:none}body[data-theme] .stage .copy p{width:100%}body[data-theme] .stage{padding-inline:4%}body[data-theme=divine] .stage .visual{right:1%}body[data-theme=retro] .stage .copy,body[data-theme=thai] .stage .copy{width:49%}}
+@media(max-width:780px){
+ body[data-theme] .hero .stage{display:flex;flex-direction:column;justify-content:flex-start;min-height:0;padding:0 0 35px}
+ body[data-theme] .hero .stage .visual{position:relative;inset:auto;width:100%;height:clamp(280px,84vw,440px);clip-path:none;mask-image:linear-gradient(black 82%,transparent);border:0;border-radius:0;box-shadow:none}
+ body[data-theme] .hero .stage .visual img{object-position:50% 22%}
+ body[data-theme] .hero .stage .copy{margin:0;width:100%;padding:19px 5% 0;border:none}
+ body[data-theme] .hero .stage .status{order:-1;position:absolute;inset:clamp(228px,calc(84vw - 52px),388px) 0 auto;height:52px;padding:0 2%;gap:9px;background:linear-gradient(transparent,#070719ae);z-index:3}
+ body[data-theme] .effects{height:clamp(220px,73vw,390px);mask-image:none}
+ body[data-theme] #theme{display:none}
+ #scenes{gap:5px}#scenes button{width:clamp(34px,12vw,55px);height:39px;border-radius:6px}
+ body[data-theme] .cycle{gap:0}body[data-theme] #motion{width:33px;height:33px;padding:0}
+ body[data-theme] #motion:after{margin:auto}body[data-theme].still #motion:after{margin-left:11px}
+ body[data-theme=retro] .stage h1{font-size:9.4vw}
+ body[data-theme=toon] .stage h1,body[data-theme=heroes] .stage h1{margin-top:24px;transform:rotate(-2deg)}
+ body[data-theme=toon] .kicker{margin-bottom:10px;transform:none}
+ body[data-theme=heroes] .kicker{font-size:15px}
+ body[data-theme=divine] .stage .copy{width:100%}
+ body[data-theme] .hero .stage .copy .kicker{letter-spacing:.03em}
+}
+@media(prefers-reduced-motion:reduce){.effects i{animation:none;display:none}}
