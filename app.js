@@ -4,9 +4,28 @@ const projects=[
 ['watch','youtubeplue','WatchTogether','REAL TIME','#be9aff','Node.js · Express · Socket.IO','Sync YouTube playback across browsers and pass control to another viewer when the host leaves.','ดู YouTube พร้อมกันหลายเครื่อง เมื่อเจ้าของห้องออก ผู้ชมคนถัดไปควบคุมวิดีโอต่อได้'],
 ['booking','ChaiLai-Booking-System','ChaiLai Nails','BOOKING','#ff82c7','React · TypeScript · Firebase','Find an available technician, calculate the deposit and check the time slot again at checkout.','เลือกช่าง คำนวณเงินมัดจำ และตรวจเวลาว่างอีกครั้งก่อนยืนยันการจอง'],
 ['jobs','JobNextU','JobNextU','ANDROID','#a0ffb6','Android · Java · SQLite','Post a job and track an application using two demo accounts on the same device.','ทดลองลงประกาศและติดตามผลสมัครงานผ่านสองบัญชีบนเครื่องเดียวกัน'],
-['clean','JONAT-Super-Clean','JONAT Super Clean','WINDOWS','#ff997f','PowerShell · Windows Forms','Review remote access software on Windows and inspect a report before changing settings.','ตรวจสอบรายชื่อโปรแกรมรีโมตบน Windows และอ่านรายงานก่อนเปลี่ยนการตั้งค่า']]
+['clean','JONAT-Super-Clean','JONAT Super Clean','WINDOWS','#ff997f','PowerShell · Windows Forms','Review remote access software on Windows and inspect a report before changing settings.','ตรวจสอบรายชื่อโปรแกรมรีโมตบน Windows และอ่านรายงานก่อนเปลี่ยนการตั้งค่า'],
+['pos','Chujai-Bar-POS','Chujai Bar POS','RETAIL','#5af9c4','Next.js · TypeScript · IndexedDB','Apply a promotion at checkout, review past orders and track stock in a browser database.','คิดเงินพร้อมโปรโมชัน ดูยอดขายย้อนหลัง และจัดการสต๊อกผ่านฐานข้อมูลในเบราว์เซอร์'],
+['reel','AI-Reels-Factory','AI Reels Factory','VIDEO','#ff85ba','Python · FastAPI · FFmpeg','Turn a topic into a short video with a Thai script, narration and captions. Preview the result before downloading.','เปลี่ยนหัวข้อเป็นคลิปสั้นพร้อมบทพูด เสียงบรรยาย และคำบรรยายภาษาไทย ดูตัวอย่างก่อนดาวน์โหลดได้'],
+['taro','Taro-Live-Queue','Taro Live Queue','STREAMING','#f6c07a','Node.js · JavaScript · OBS','Manage a live reading queue from a Thai control panel. The OBS overlay shows viewers whose turn is next.','จัดคิวดูไพ่ผ่านแผงควบคุมภาษาไทย แล้วแสดงคิวถัดไปให้ผู้ชมไลฟ์เห็นผ่าน OBS'],
+['track',null,'AGRI-TRACK','REPORTING','#56ebff','PHP · JavaScript · Google Drive','Track provincial submissions by reporting period so coordinators can see which areas still need to send their forms.','ติดตามการส่งแบบฟอร์มรายจังหวัดตามรอบรายงาน เพื่อดูว่าพื้นที่ใดยังส่งข้อมูลไม่ครบ'],
+['form',null,'Formlock','DOCUMENTS','#c7a3ff','JavaScript · PDF.js · OCR','Place editable fields and tables over a scanned form, then preview the printed layout against the original.','วางช่องกรอกข้อมูลและตารางบนเอกสารสแกน แล้วตรวจตำแหน่งกับแบบฟอร์มต้นฉบับก่อนพิมพ์'],
+['farm',null,'Agri Phitsanulok','AGRICULTURE','#a0ff93','PHP · MySQL · JavaScript','Organize provincial data on farming households and land use alongside flood and drought reports.','รวบรวมข้อมูลครัวเรือนเกษตรและการใช้ที่ดินในพิษณุโลก พร้อมรายงานสถานการณ์น้ำท่วมและภัยแล้ง'],
+['pcap',null,'CyberSentinel','NETWORKS','#ff877f','Python · Flask · Scapy','Review recorded network traffic offline and summarize suspicious activity in a local dashboard.','วิเคราะห์ไฟล์บันทึกการรับส่งข้อมูลเครือข่ายแบบออฟไลน์ แล้วสรุปเหตุการณ์น่าสงสัยบนแดชบอร์ดในเครื่อง']]
 const $=s=>document.querySelector(s)
-$('#grid').innerHTML=projects.map(([id,repo,name,kind,color,stack,en,th],i)=>`<a class="card" style="--t:${color}" href="https://github.com/jonatsoku3/${repo}"><span class="meta">0${i+1} / ${kind}</span><img alt="" src="assets/${id}.webp"><h3>${name}</h3><p data-th="${th}">${en}</p><span class="stack">${stack} <span>↗</span></span></a>`).join('')
+function projectCard([id,repo,name,kind,color,stack,en,th],index){
+  const tag=repo?'a':'article'
+  const link=repo?' href="https://github.com/jonatsoku3/'+repo+'"':''
+  const label=repo?'<span aria-hidden="true">↗</span>':'<span data-th="โค้ดส่วนตัว">Private code</span>'
+  return `<${tag} class="card" style="--t:${color}"${link}>
+    <span class="meta">${String(index+1).padStart(2,'0')} / ${kind}</span>
+    <img alt="" src="assets/${id}.webp">
+    <h3>${name}</h3>
+    <p data-th="${th}">${en}</p>
+    <span class="stack">${stack} ${label}</span>
+  </${tag}>`
+}
+projects.forEach((project,i)=>$(project[1]?'#grid':'#stories').insertAdjacentHTML('beforeend',projectCard(project,i)))
 const trans=[...document.querySelectorAll('[data-th]')]
 trans.forEach(el=>el.dataset.en=el.textContent)
 function lang(code){

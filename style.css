@@ -51,9 +51,9 @@ em{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--
 h2{font-size:clamp(29px,3vw,45px);letter-spacing:-.04em}h2:before{content:"//";font:italic 80% Mono;color:var(--ice);margin-right:18px}small{color:#a2afca}
 #grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .card{position:relative;overflow:hidden;border:1px solid #2a314b;border-radius:10px;background:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--t) 15%,transparent),transparent 60%),#0c1020;padding:26px;display:flex;flex-direction:column}
-.card:hover{border-color:var(--t);transform:translateY(-5px);color:white}
+a.card:hover{border-color:var(--t);transform:translateY(-5px);color:white}
 .card img{width:160px;position:absolute;right:-8px;top:4px;transition:.35s}
-.card:hover img{transform:scale(1.09)}
+a.card:hover img{transform:scale(1.09)}
 .meta,.stack{color:var(--t);font-size:13px}
 h3{font-size:28px;margin:72px 0 10px}
 .card p{font-size:16px;margin-bottom:25px}
@@ -69,3 +69,11 @@ h1{font-size:17vw;margin:10px 0 14px}.copy p{width:auto;font-size:16px}.kicker{f
 @media(max-width:370px){.github svg{display:none}.primary,.secondary{padding:0 9px}.status{font-size:9px}.brand{font-size:13px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
 
+
+.stories{margin-top:60px}
+#stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+#stories .stack{flex-wrap:wrap;gap:8px}
+#stories .stack span{color:#bac7d9}
+#stories .stack span:before{content:'▣ ';color:var(--t)}
+@media(max-width:780px){.stories{margin-top:36px}.stories h2{font-size:clamp(21px,5vw,28px)}.stories small{font-size:12px}}
+@media(max-width:670px){#stories{grid-template-columns:1fr;gap:16px}}
