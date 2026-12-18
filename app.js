@@ -57,6 +57,8 @@ function updateLabels(){
   const th=document.documentElement.lang==='th'
   thumbs.forEach((btn,i)=>{btn.title=picker.options[i].textContent;btn.ariaLabel=btn.title})
   const still=document.body.classList.contains('still')
+  sound.ariaPressed=String(enabled)
+  sound.title=sound.ariaLabel=th?(enabled?'ปิดเสียง':'เปิดเสียงและดูฉากแปลงร่าง'):(enabled?'Mute sound':'Enable sound and play transformation')
   picker.ariaLabel=th?'เลือกธีม':'Choose theme'
   $('#motion').ariaLabel=th?(still?'เล่นแอนิเมชัน':'หยุดแอนิเมชัน'):(still?'Play animation':'Pause animation')
   $('#motion').title=$('#motion').ariaLabel
@@ -75,34 +77,102 @@ function showTheme(name){
   actor.innerHTML='<svg viewBox="0 0 508 508" width="508" height="508" aria-hidden="true">'+melonRig(name,art.getAttribute('src'))+'</svg>'
 }
 const portal=$('#morph')
-let frame
-function transformTo(name){
+const film=$('#film'),sound=$('#sound')
+let frame, pending, context, source, enabled=false
+const tracks=new Map()
+function stopSound(){
+  if(source)source.stop()
+  source=null
+}
+function loadTrack(name){
+  if(!tracks.has(name)){
+    tracks.set(name,fetch('assets/sound/'+name+'.mp3').then(r=>r.arrayBuffer())
+      .then(data=>context.decodeAudioData(data)).catch(()=>{tracks.delete(name);return null}))
+  }
+  return tracks.get(name)
+}
+async function score(name,clock){
+  if(!enabled||!clock)return
+  const clip=await loadTrack(name)
+  if(!enabled||pending?.clock!==clock||document.hidden)return
+  if(!clip){
+    enabled=false
+    updateLabels()
+    return
+  }
+  const offset=clock.currentTime/1000
+  if(offset>=clip.duration)return
+  source=context.createBufferSource()
+  source.buffer=clip
+  source.connect(context.destination)
+  source.start(0,offset)
+}
+function finish(){
   cancelAnimationFrame(frame)
-  portal.replaceChildren()
+  stopSound()
+  if(pending&&!pending.switched)showTheme(pending.name)
+  pending=null
+  portal.hidden=true
+  film.replaceChildren()
+}
+function transformTo(name){
+  finish()
   const from=styles.indexOf(document.body.dataset.theme),to=styles.indexOf(name)
-  if(from===to||motionPref.matches||document.body.classList.contains('still')){
+  if(from===to||motionPref.matches||document.body.classList.contains('still')||document.hidden){
     showTheme(name)
     return
   }
-  const w=Math.max(660,Math.min(2300,600*portal.clientWidth/portal.clientHeight))
-  portal.innerHTML='<svg viewBox="'+(-w/2)+' -300 '+w+' 600" preserveAspectRatio="xMidYMid slice">'+transformation(from,to)+'</svg>'
-  const clock=portal.querySelector('.nova'+to+'stage').getAnimations()[0]
-  let switched=false
+  portal.hidden=false
+  film.innerHTML='<svg viewBox="-304 -300 608 600" preserveAspectRatio="xMidYMid meet" style="overflow:visible">'+transformation(from,to)+'</svg>'
+  const clock=film.querySelector('.nova'+to+'stage').getAnimations()[0]
+  pending={name,clock,switched:false}
+  score(name,clock)
   function advance(){
-    if(!clock||clock.currentTime>=1300||clock.playState==='finished'){
-      if(!switched)showTheme(name)
-      switched=true
+    if(!clock||clock.playState==='finished'||clock.currentTime>=2600)return finish()
+    if(clock.currentTime>=1300&&!pending.switched){
+      showTheme(name)
+      pending.switched=true
     }
-    if(!clock||clock.playState==='finished')portal.replaceChildren()
-    else frame=requestAnimationFrame(advance)
+    frame=requestAnimationFrame(advance)
   }
   advance()
 }
+function nextScene(){
+  if(!document.hidden&&!pending&&scrollY<innerHeight*.35)
+    transformTo(styles[(picker.selectedIndex+1)%styles.length])
+}
+sound.onclick=async()=>{
+  enabled=!enabled
+  updateLabels()
+  if(!enabled)return stopSound()
+  try{
+    context??=new AudioContext()
+    await context.resume()
+    if(!enabled)return
+    const next=styles[(picker.selectedIndex+1)%styles.length]
+    const clip=await loadTrack(next)
+    if(!enabled)return
+    if(!clip)throw Error('Unavailable audio')
+    styles.forEach(loadTrack)
+    if(!pending&&!motionPref.matches&&!document.body.classList.contains('still')&&scrollY<innerHeight*.35){
+      pause(false)
+      transformTo(next)
+    }
+  }catch{
+    enabled=false
+    updateLabels()
+  }
+}
+$('#skip').onclick=finish
+addEventListener('keydown',e=>{if(e.key==='Escape'&&pending)finish()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)finish()})
+addEventListener('scroll',()=>{if(pending&&scrollY>innerHeight*.45)finish()},{passive:true})
 function pause(state){
+  if(state)finish()
   clearInterval(rotation)
   document.body.classList.toggle('still',state)
   updateLabels()
-  if(!state && automatic)rotation=setInterval(()=>transformTo(styles[(picker.selectedIndex+1)%styles.length]),12000)
+  if(!state && automatic)rotation=setInterval(nextScene,12000)
 }
 function choose(name){
   automatic=false
@@ -117,7 +187,7 @@ showTheme(motionPref.matches?'cyber':'toon')
 pause(motionPref.matches)
 picker.onchange=()=>choose(picker.value)
 $('#motion').onclick=()=>pause(!document.body.classList.contains('still'))
-motionPref.onchange=()=>{cancelAnimationFrame(frame);portal.replaceChildren();pause(motionPref.matches)}
+motionPref.onchange=()=>{finish();pause(motionPref.matches)}
 for(const name of styles){const art=new Image();art.src='assets/melon-'+name+'.webp'}
 function active(){
 const section=window.innerHeight+scrollY>=document.documentElement.scrollHeight-4?'#about':$('#work').getBoundingClientRect().top<innerHeight*.4?'#work':'#top'

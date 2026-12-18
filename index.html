@@ -6,17 +6,23 @@
 <meta name="theme-color" content="#060812">
 <title>jonatsoku3 — Full-stack developer | Wabpentest</title>
 <meta name="description" content="Wabpentest, a final-year team project using local AI to explain web security findings, and thirteen other software projects by jonatsoku3.">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=shift1">
-<script defer src="melon.js?v=shift1"></script>
-<script defer src="transform.js?v=shift1"></script>
-<script defer src="app.js?v=shift1"></script>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=cinema1">
+<script defer src="melon.js?v=cinema1"></script>
+<script defer src="transform.js?v=cinema1"></script>
+<script defer src="app.js?v=cinema1"></script>
 <style>.card:target{border-color:var(--t);box-shadow:0 0 22px color-mix(in srgb,var(--t) 20%,transparent);scroll-margin-top:20px}</style>
 </head>
 <body>
+<div id="morph" hidden>
+<div id="film" aria-hidden="true"></div>
+<button id="skip" data-th="ข้าม  ›">Skip  ›</button>
+</div>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img src="mark.svg" width="37" height="37" alt="">JONATSOKU<span>3</span></a>
 <nav><a href="#top" class="active" data-th="โปรเจกต์จบ">Featured</a><a href="#work" data-th="ผลงาน">Projects</a><a href="#about" data-th="เกี่ยวกับผม">About</a></nav>
-<div class="tools"><button id="language" aria-label="Switch to Thai">TH</button><a href="https://github.com/jonatsoku3" class="github"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .4a12 12 0 0 0-3.8 23.4c.6.1.82-.26.82-.57V21c-3.35.73-4.05-1.41-4.05-1.41-.55-1.38-1.34-1.75-1.34-1.75-1.09-.75.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.31-5.48-1.34-5.48-5.96 0-1.32.47-2.4 1.24-3.24-.12-.3-.54-1.54.12-3.2 0 0 1.01-.33 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.56 3.3-1.23 3.3-1.23.67 1.66.25 2.9.13 3.2.77.84 1.23 1.92 1.23 3.24 0 4.63-2.81 5.64-5.49 5.95.44.37.82 1.1.82 2.23v3.3c0 .31.22.68.83.57A12 12 0 0 0 12 .4Z"/></svg>GitHub ↗</a></div>
+<div class="tools"><button id="sound" aria-pressed="false" aria-label="Enable sound">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="off" d="m17 10 5 5m-5 0 5-5"/></svg>
+</button><button id="language" aria-label="Switch to Thai">TH</button><a href="https://github.com/jonatsoku3" class="github"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .4a12 12 0 0 0-3.8 23.4c.6.1.82-.26.82-.57V21c-3.35.73-4.05-1.41-4.05-1.41-.55-1.38-1.34-1.75-1.34-1.75-1.09-.75.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.31-5.48-1.34-5.48-5.96 0-1.32.47-2.4 1.24-3.24-.12-.3-.54-1.54.12-3.2 0 0 1.01-.33 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.56 3.3-1.23 3.3-1.23.67 1.66.25 2.9.13 3.2.77.84 1.23 1.92 1.23 3.24 0 4.63-2.81 5.64-5.49 5.95.44.37.82 1.1.82 2.23v3.3c0 .31.22.68.83.57A12 12 0 0 0 12 .4Z"/></svg>GitHub ↗</a></div>
 </div></header>
 <main id="top">
 <section class="hero">
@@ -30,7 +36,6 @@
 <div class="tech">Python <b>/</b> FastAPI <b>/</b> Ollama</div>
 <div class="actions"><a class="primary" href="https://github.com/piyanat012/wabpentest-final-project"><span data-th="ดูโปรเจกต์จบ">View project</span> ↗</a><a class="secondary" href="#work"><span data-th="ผลงานอื่น">More projects</span> ↓</a></div>
 </div>
-<div id="morph" aria-hidden="true"></div>
 <div class="status"><span class="identity">JONATSOKU3 <b>/</b> FULL-STACK DEVELOPER</span><div id="scenes" role="group" aria-label="Themes"></div><div class="cycle">
 <select id="theme" aria-label="Choose theme">
 <option value="toon" data-th="การ์ตูน">Cartoon</option>
