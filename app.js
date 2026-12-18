@@ -74,15 +74,39 @@ function showTheme(name){
   const actor=$('.visual .dial')
   actor.innerHTML='<svg viewBox="0 0 508 508" width="508" height="508" aria-hidden="true">'+melonRig(name,art.getAttribute('src'))+'</svg>'
 }
+const portal=$('#morph')
+let frame
+function transformTo(name){
+  cancelAnimationFrame(frame)
+  portal.replaceChildren()
+  const from=styles.indexOf(document.body.dataset.theme),to=styles.indexOf(name)
+  if(from===to||motionPref.matches||document.body.classList.contains('still')){
+    showTheme(name)
+    return
+  }
+  const w=Math.max(660,Math.min(2300,600*portal.clientWidth/portal.clientHeight))
+  portal.innerHTML='<svg viewBox="'+(-w/2)+' -300 '+w+' 600" preserveAspectRatio="xMidYMid slice">'+transformation(from,to)+'</svg>'
+  const clock=portal.querySelector('.nova'+to+'stage').getAnimations()[0]
+  let switched=false
+  function advance(){
+    if(!clock||clock.currentTime>=1300||clock.playState==='finished'){
+      if(!switched)showTheme(name)
+      switched=true
+    }
+    if(!clock||clock.playState==='finished')portal.replaceChildren()
+    else frame=requestAnimationFrame(advance)
+  }
+  advance()
+}
 function pause(state){
   clearInterval(rotation)
   document.body.classList.toggle('still',state)
   updateLabels()
-  if(!state && automatic)rotation=setInterval(()=>showTheme(styles[(picker.selectedIndex+1)%styles.length]),12000)
+  if(!state && automatic)rotation=setInterval(()=>transformTo(styles[(picker.selectedIndex+1)%styles.length]),12000)
 }
 function choose(name){
   automatic=false
-  showTheme(name)
+  transformTo(name)
   pause(document.body.classList.contains('still'))
 }
 $('#auto').onclick=()=>{
@@ -93,7 +117,7 @@ showTheme(motionPref.matches?'cyber':'toon')
 pause(motionPref.matches)
 picker.onchange=()=>choose(picker.value)
 $('#motion').onclick=()=>pause(!document.body.classList.contains('still'))
-motionPref.onchange=()=>pause(motionPref.matches)
+motionPref.onchange=()=>{cancelAnimationFrame(frame);portal.replaceChildren();pause(motionPref.matches)}
 for(const name of styles){const art=new Image();art.src='assets/melon-'+name+'.webp'}
 function active(){
 const section=window.innerHeight+scrollY>=document.documentElement.scrollHeight-4?'#about':$('#work').getBoundingClientRect().top<innerHeight*.4?'#work':'#top'

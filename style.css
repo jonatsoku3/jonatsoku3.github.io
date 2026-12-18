@@ -316,3 +316,9 @@ body.manual #scenes button[aria-pressed=true]:after{display:none}
  #scenes button{width:clamp(28px,10vw,54px)}
  #auto{font-size:11px;padding-inline:6px;height:32px}
 }
+
+#morph{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+#morph svg{width:100%;height:100%;display:block}
+body[data-theme] .stage .status{z-index:6}
+body.still #morph *{animation-play-state:paused!important}
+@media(max-width:780px){#morph{height:clamp(270px,84vw,440px)}}
